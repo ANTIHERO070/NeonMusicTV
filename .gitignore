@@ -1,0 +1,19 @@
+# Compilación y caché
+.gradle/
+.kotlin/
+.idea/
+build/
+*/build/
+*.iml
+.DS_Store
+
+# Datos locales (nunca se suben)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Instaladores y herramientas
+APK/
+*.apk
+platform-tools/

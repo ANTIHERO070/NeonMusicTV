@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_name">Riproduzione</string>
+    <string name="channel_desc">Mostra il brano in riproduzione in background</string>
+    <string name="now_playing">In riproduzione</string>
+    <string name="paused">In pausa</string>
+    <string name="error_title">Nessuna connessione</string>
+    <string name="error_body">Impossibile caricare Apple Music. Controlla la connessione e premi OK per riprovare.</string>
+    <string name="slow_loading">Ci sta mettendo più del solito… premi OK per riprovare</string>
+    <string name="signing_in">Accesso…</string>
+    <string name="loading">Caricamento…</string>
+    <string name="voice_prompt">Di cosa vuoi ascoltare</string>
+    <string name="open_btn">APRI</string>
+    <string name="nothing_playing">Niente in riproduzione</string>
+    <string name="open_app_hint">Apri Neón Música per scegliere qualcosa</string>
+</resources>

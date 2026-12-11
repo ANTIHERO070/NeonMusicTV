@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Para cargar music.apple.com -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Para seguir sonando en segundo plano (servicio de reproducción) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Opcional: saber si en pantalla está la entrada HDMI de la tele, para seguir sonando encima.
+         Android no lo da solo: se activa a mano ("Acceso a datos de uso") y se puede quitar cuando quieras. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+
+    <!-- Opcional: aviso pequeño de "canción nueva" en la esquina, encima de lo que veas.
+         Se activa a mano ("Mostrar sobre otras apps") y se puede quitar cuando quieras. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- Para poder abrir el reconocimiento de voz de Google (no es un permiso) -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:banner="@drawable/banner"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Neon">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustNothing">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- "Control Neón": barra flotante. No tiene ícono propio aquí (la tele mostraría
+             dos y podría abrir la barra en lugar de la app); la abre la app aparte "Control Neón". -->
+        <activity
+            android:name=".ControlActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="Control Neón"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.mitv.neonmusic.control"
+            android:theme="@style/Theme.NeonControl" />
+
+        <!-- Solo se inicia cuando suena música (nunca al encender la tele) -->
+        <service
+            android:name=".PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    </application>
+</manifest>

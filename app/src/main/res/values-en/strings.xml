@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_name">Playback</string>
+    <string name="channel_desc">Shows the song playing in the background</string>
+    <string name="now_playing">Now playing</string>
+    <string name="paused">Paused</string>
+    <string name="error_title">No connection</string>
+    <string name="error_body">Couldn\'t load Apple Music. Check your internet and press OK to try again.</string>
+    <string name="slow_loading">This is taking longer than usual… press OK to try again</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="loading">Loading…</string>
+    <string name="voice_prompt">Say what you want to hear</string>
+    <string name="open_btn">OPEN</string>
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="open_app_hint">Open Neón Música to pick something</string>
+</resources>

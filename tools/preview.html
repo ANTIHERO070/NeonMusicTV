@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Vista previa del DISEÑO con datos falsos (no se conecta a Apple).
+     Teclas: flechas = mover, Enter = OK, H = mantener OK, Escape = Atrás. -->
+<html lang="es"><head><meta charset="utf-8"><title>Vista previa Neón Música</title>
+<style>
+@font-face{font-family:'NeonChakra';src:url(../app/src/main/assets/fonts/ChakraPetch-Medium.ttf);font-weight:500}
+@font-face{font-family:'NeonChakra';src:url(../app/src/main/assets/fonts/ChakraPetch-SemiBold.ttf);font-weight:600}
+@font-face{font-family:'NeonChakra';src:url(../app/src/main/assets/fonts/ChakraPetch-Bold.ttf);font-weight:700}
+@font-face{font-family:'NeonInter';src:url(../app/src/main/assets/fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0;background:#07060c}
+</style></head><body>
+<script>
+const names = ['Para el gym', 'Noches de lluvia', 'Synthwave 2084', 'Clásicos en español', 'Cumbias', 'Para manejar', 'Focus', 'Fiesta', 'Lo-fi', 'Rock 90s'];
+const pl = (n, i) => ({ id: 'p.' + i, type: 'library-playlists', attributes: { name: n, lastModifiedDate: '2026-11-' + (10 + i), playParams: {} } });
+const cat = (n, i, t) => ({ id: 'c' + i, type: t || 'playlists', attributes: { name: n, curatorName: 'Apple Music', artistName: t === 'albums' ? 'Artista ' + i : undefined } });
+const song = (i) => ({ id: 's' + i, type: 'songs', attributes: { name: 'Canción número ' + (i + 1), artistName: 'Artista de prueba', durationInMillis: 180000 + i * 7000 } });
+const TTML = '<tt><body><div>' + ['Primera línea de la letra', 'Esta es la línea anterior', 'Esta línea se está cantando', 'Y esta es la siguiente', 'Otra línea más', 'Final del verso']
+  .map((t, i) => '<p begin="' + (70 + i * 7) + 's" end="' + (77 + i * 7) + 's">' + t + '</p>').join('') + '</div></body></tt>';
+function route(path) {
+  if (path.includes('storefront')) return { data: [{ id: 'us' }] };
+  if (path.includes('/tracks')) return { data: Array.from({ length: 18 }, (_, i) => song(i)), meta: { total: 18 + path.length % 30 } };
+  if (path.includes('library/playlists')) return { data: names.map(pl) };
+  if (path.includes('recent/played')) return { data: [] };
+  if (path.includes('recommendations')) return { data: [
+    { attributes: { title: { stringForDisplay: 'Hecho para ti' } }, relationships: { contents: { data: names.slice(0, 8).map((n, i) => cat('Mix ' + n, i)) } } },
+    { attributes: { title: { stringForDisplay: 'Nuevos lanzamientos' } }, relationships: { contents: { data: names.map((n, i) => cat('Álbum ' + (i + 1), 50 + i, 'albums')) } } }] };
+  if (path.includes('lyrics')) return { data: [{ attributes: { ttml: TTML } }] };
+  if (path.includes('charts')) return { results: { playlists: [{ data: names.map((n, i) => cat('Top ' + n, i)) }], albums: [{ data: names.map((n, i) => cat('Álbum ' + i, i, 'albums')) }], songs: [{ data: names.map((n, i) => song(i)) }] } };
+  if (path.includes('stations')) return { data: ['Apple Music 1', 'Apple Music Hits', 'Apple Music Country'].map((n, i) => ({ id: 'ra.' + i, type: 'stations', attributes: { name: n } })) };
+  if (path.includes('library/albums') || path.includes('recently-added')) return { data: names.map((n, i) => cat('Álbum ' + n, i, 'library-albums')) };
+  if (path.includes('library/songs')) return { data: names.map((n, i) => song(i)) };
+  if (path.includes('search')) return { results: { songs: { data: names.map((n, i) => song(i)) } } };
+  return { data: [] };
+}
+const ev = {};
+const mk = window.mk = {
+  isAuthorized: true, playbackState: 2, shuffleMode: 0, repeatMode: 0, currentPlaybackTime: 84, currentPlaybackDuration: 222,
+  nowPlayingItem: { id: 's1', attributes: { name: 'Esta canción de prueba', artistName: 'Artista', albumName: 'Álbum', playParams: { catalogId: 's1' } } },
+  addEventListener(n, f) { (ev[n] = ev[n] || []).push(f); },
+  api: { music: async (p) => ({ data: route(p) }) },
+  setQueue: async () => {}, play() { this.playbackState = 2; fire('playbackStateDidChange'); }, pause() { this.playbackState = 3; fire('playbackStateDidChange'); },
+  skipToNextItem() {}, skipToPreviousItem() {}, seekToTime(t) { this.currentPlaybackTime = t; },
+  queue: { position: 1, items: Array.from({ length: 14 }, (_, i) => ({ attributes: { name: 'Canción en cola ' + (i + 1), artistName: 'Artista ' + (i + 1), durationInMillis: 200000 + i * 5000 } })) },
+  changeToMediaAtIndex(i) { this.queue.position = i; fire('nowPlayingItemDidChange'); },
+};
+function fire(n) { (ev[n] || []).forEach((f) => f({})); }
+window.MusicKit = { getInstance: () => mk };
+setInterval(() => { if (mk.playbackState === 2) { mk.currentPlaybackTime = (mk.currentPlaybackTime + 0.5) % 222; fire('playbackTimeDidChange'); } }, 500);
+document.addEventListener('keydown', (e) => {
+  const map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', Escape: 'back', h: 'hold' };
+  if (map[e.key] && window.__neon) { e.preventDefault(); __neon.key(map[e.key]); }
+});
+</script>
+<script src="../app/src/main/res/raw/neon_i18n.js"></script>
+<script src="../app/src/main/res/raw/neon_core.js"></script>
+<script src="../app/src/main/res/raw/neon_screens.js"></script>
+<script src="../app/src/main/res/raw/neon_player.js"></script>
+<script>__neon.boot();</script>
+</body></html>
