@@ -6,6 +6,18 @@ Una app para Android TV que abre **Apple Music** (music.apple.com) con un diseñ
 
 *English summary at the end.*
 
+## Capturas
+
+*Capturas tomadas con datos de prueba (la vista previa de `tools/`), no con una cuenta real.*
+
+![Inicio](docs/capturas/inicio.png)
+
+| Reproduciendo | Letra a pantalla completa |
+|---|---|
+| ![Reproduciendo](docs/capturas/reproduciendo.png) | ![Letra](docs/capturas/letra.png) |
+| **Biblioteca** | **En inglés (sigue el idioma de la tele)** |
+| ![Biblioteca](docs/capturas/biblioteca.png) | ![Inglés](docs/capturas/ingles.png) |
+
 ## Qué hace
 
 - **Abre music.apple.com** dentro de la app, con una interfaz propia, grande y cómoda para el control remoto: biblioteca, playlists, búsqueda (también por voz), reproductor y letras.

@@ -56,4 +56,14 @@ document.addEventListener('keydown', (e) => {
 <script src="../app/src/main/res/raw/neon_screens.js"></script>
 <script src="../app/src/main/res/raw/neon_player.js"></script>
 <script>__neon.boot();</script>
+<script>
+// ?show=now|lyrics|search|library|radio|explore: abre esa pantalla (para capturas).
+const show = (/[?&]show=(\w+)/.exec(location.search) || [])[1];
+if (show) setTimeout(() => {
+  if (show === 'now' || show === 'lyrics') {
+    __neon.openNow();
+    if (show === 'lyrics') setTimeout(() => { const b = document.getElementById('neon-host').shadowRoot.querySelector('.btn.vio'); if (b && b._ok) b._ok(); }, 600);
+  } else __neon.showTab(show);
+}, 800);
+</script>
 </body></html>
